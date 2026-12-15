@@ -95,14 +95,6 @@ body {
   gap: 16px;
 }
 
-.avatar {
-  display: block;
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  user-select: none;
-}
-
 .top-header {
   width: 100%;
   display: flex;
