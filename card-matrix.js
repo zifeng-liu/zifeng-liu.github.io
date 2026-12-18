@@ -388,13 +388,30 @@
       ro.observe(box);
     }
 
+    function reset() {
+      if (state.rafId) {
+        window.cancelAnimationFrame(state.rafId);
+        state.rafId = 0;
+      }
+      state.hovered = false;
+      state.progress = 0;
+      state.fromProgress = 0;
+      state.targetProgress = 0;
+      cardLink.classList.remove("is-matrix-active");
+      if (document.activeElement === cardLink) {
+        cardLink.blur();
+      }
+      draw(0);
+    }
+
     measure();
 
     return {
       refresh: function () {
         measure();
         draw(state.progress);
-      }
+      },
+      reset: reset
     };
   }
 
@@ -403,6 +420,20 @@
   links.forEach(function (link, idx) {
     var ctrl = initCardMatrix(link, idx);
     if (ctrl) controllers.push(ctrl);
+  });
+
+  function resetAll() {
+    controllers.forEach(function (ctrl) {
+      ctrl.reset();
+    });
+  }
+
+  window.addEventListener("pageshow", resetAll);
+  window.addEventListener("pagehide", resetAll);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") {
+      resetAll();
+    }
   });
 
   var themeObserver = new MutationObserver(function () {
