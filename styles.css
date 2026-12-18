@@ -401,7 +401,174 @@ html[data-theme="klein"] .project-image--klein {
   .theme-toggle,
   .inline-link,
   .project-box,
-  .project-arrow {
+  .project-arrow,
+  .back-link,
+  .access-input,
+  .access-submit {
     transition: none;
+  }
+}
+
+/* Password-protected access gate */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page--access {
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+  text-decoration: none;
+  transition: opacity 180ms ease;
+}
+
+.back-link:hover {
+  opacity: 0.6;
+}
+
+.back-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.access-section {
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.access-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.access-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.25px;
+}
+
+.access-subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.1px;
+}
+
+.access-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.access-input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.access-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  border: 1px solid var(--card-border);
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1;
+  transition: border-color 180ms ease;
+}
+
+.access-input::placeholder {
+  color: var(--text-muted);
+}
+
+.access-input:focus {
+  outline: none;
+  border-color: var(--text-primary);
+}
+
+.access-submit {
+  flex: 0 0 auto;
+  height: 42px;
+  padding: 0 18px;
+  background-color: var(--text-primary);
+  color: var(--bg);
+  border: 1px solid var(--text-primary);
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.access-submit:disabled {
+  background-color: var(--card-border);
+  border-color: var(--card-border);
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.access-submit:not(:disabled):hover {
+  background-color: var(--focus-ring);
+  border-color: var(--focus-ring);
+}
+
+.access-submit:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.access-error {
+  margin: 0;
+  min-height: 18px;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.access-spacer {
+  height: 24px;
+}
+
+@media (max-width: 640px) {
+  .access-input-row {
+    flex-direction: column;
+  }
+
+  .access-submit {
+    width: 100%;
   }
 }
